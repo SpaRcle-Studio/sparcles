@@ -3,10 +3,12 @@ import Container from "../Container.astro";
 
 const platforms = [
 	{ name: "Windows 10 / 11", status: "Stable", type: "good" },
-	{ name: "Linux X11", status: "Stable (partial)", type: "dev" },
-	{ name: "Linux Wayland", status: "Stable (partial)", type: "dev" },
-	{ name: "Android", status: "Work in progress.", type: "warn" },
-	{ name: "Emscripten (Web)", status: "Work in progress.", type: "warn" },
+	{ name: "Linux Wayland", status: "Stable", type: "good" },
+	{ name: "Linux X11 / GLFW", status: "Unstable", type: "dev" },
+	{ name: "Android", status: "Supported", type: "good" },
+	{ name: "Web (WebGPU)", status: "Supported", type: "good" },
+	{ name: "Flatpak", status: "Planned", type: "warn" },
+	{ name: "Meta Quest VR", status: "Planned", type: "warn" },
 	{ name: "iOS", status: "Not planned near-term", type: "na" },
 	{ name: "macOS", status: "Not planned near-term", type: "na" },
 	{ name: "Consoles", status: "Not planned near-term", type: "na" },
@@ -16,8 +18,8 @@ const compilers = [
 	{ name: "MSVC", status: "Stable", type: "good" },
 	{ name: "GCC", status: "Stable", type: "good" },
 	{ name: "Clang", status: "Stable", type: "good" },
-	{ name: "MinGW", status: "Partial support", type: "warn" },
-	{ name: "Cygwin", status: "Partial support", type: "warn" },
+	{ name: "MinGW", status: "Not supported", type: "na" },
+	{ name: "Cygwin", status: "Not supported", type: "na" },
 ];
 
 const badgeClass = (t: string) =>
@@ -35,7 +37,7 @@ const badgeClass = (t: string) =>
 			</div>
 			<div class="divider" aria-hidden="true" style="margin-bottom: 18px;"></div>
 			<div class="grid" style="grid-template-columns: repeat(12, 1fr); gap: 14px;">
-				<div class="card" style="grid-column: span 12; padding: 18px 16px;">
+				<div class="card" style="padding: 18px 16px;">
 					<h3 class="font-montserrat font-semibold" style="font-size: 18px;">Platforms</h3>
 					<div style="margin-top: 12px; display: grid; gap: 10px;">
 						{platforms.map((p) => (
@@ -46,7 +48,7 @@ const badgeClass = (t: string) =>
 						))}
 					</div>
 				</div>
-				<div class="card" style="grid-column: span 12; padding: 18px 16px;">
+				<div class="card" style="padding: 18px 16px;">
 					<h3 class="font-montserrat font-semibold" style="font-size: 18px;">Compilers</h3>
 					<div style="margin-top: 12px; display: grid; gap: 10px;">
 						{compilers.map((c) => (
@@ -62,6 +64,7 @@ const badgeClass = (t: string) =>
 	</Container>
 
 	<style>
+		.grid > * { grid-column: span 12; }
 		@media (min-width: 900px) {
 			.grid > div:first-child { grid-column: 1 / span 7; }
 			.grid > div:last-child { grid-column: 8 / span 5; }

@@ -11,12 +11,7 @@ import Container from "../Container.astro";
             <div class="news__container flex flex-col xl:flex-row justify-between py-2 gap-10">
                 <div class="video__container xl:mr-2">
                     <picture>
-                        <source srcset="hero/engine-demo-scene640.webp" media="(max-width: 640px)" sizes="640px">
-                        <source srcset="hero/engine-demo-scene768.webp" media="(max-width: 768px)" sizes="768px">
-                        <source srcset="hero/engine-demo-scene1024.webp" media="(max-width: 1024px)" sizes="1024px">
-                        <source srcset="hero/engine-demo-scene1280.webp" media="(max-width: 1280px)" sizes="1280px">
-                        <source srcset="hero/engine-demo-scene1536.webp" media="(max-width: 1536px)" sizes="1536px">
-                        <img src="hero/engine-demo-scene1536.webp" alt="SpaRcle Engine editor screenshot" class="w-full h-full" loading="lazy" decoding="async" style="border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid rgba(var(--border), 0.7);">
+                        <img src="/hero/editor-ik.webp" alt="SpaRcle Engine editor with an IK-driven character" class="w-full h-full" loading="lazy" decoding="async" style="border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid rgba(var(--border), 0.7);">
                     </picture>
                   </div>
                 <div class="about__description max-w-[700px] flex flex-col">
@@ -25,7 +20,7 @@ import Container from "../Container.astro";
                             A cross-platform 2D/3D engine in C++
                         </h4>
                         <p class="description text-sm sm:text-base lg:text-lg text-white/80 font-jbmono mb-8">
-                            SpaRcle Engine is early-stage, but ambitious: the goal is a strong core you can build on for years. Clean systems, readable code, and a workflow that makes creating games feel fast.
+                            SpaRcle Engine reached its first stable release, and the goal stays the same: a strong core you can build on for years. Clean systems, readable code, and a workflow that makes creating games feel fast.
                         </p>
                     </div>
                     <div class="flex flex-wrap gap-3 items-center">

@@ -3,51 +3,51 @@ import Container from "../Container.astro";
 
 const features = [
 	{
-		title: "Custom Shader Language",
+		title: "Vulkan and WebGPU Renderer",
 		description:
-			"A proprietary shader language with built-in reflection and cross-compilation. Write once, target multiple backends without maintaining separate shader codebases.",
-		icon: "<>",
+			"Vulkan on desktop and Android, WebGPU in the browser. Cascaded and local light shadows, SSAO, SSR, bloom, auto exposure, volumetric clouds and fog, and a procedural sky.",
+		icon: "VK",
 	},
 	{
-		title: "Vulkan-Powered Renderer",
+		title: "Custom Shader Language",
 		description:
-			"Built from the ground up on Vulkan via EvoVulkan, optimized for raw throughput and modern GPU architectures. Not a wrapper — a purpose-built pipeline.",
-		icon: "VK",
+			"SRSL shaders with built-in reflection, variants and compute support. Write once, compile to SPIR-V and WGSL without maintaining separate shader codebases.",
+		icon: "<>",
 	},
 	{
 		title: "Modular Render Graph",
 		description:
-			"Fully customizable rendering pipeline. Define your own passes, targets, and execution order. The engine gets out of your way.",
+			"Fully customizable rendering pipeline. Define your own passes, targets, and execution order. Render to multiple cameras and render targets at once.",
 		icon: "RG",
 	},
 	{
-		title: "C++ Hot-Reload Scripting",
+		title: "Three Ways to Script",
 		description:
-			"Write game logic in native C++ and reload it at runtime without losing object state. No scripting language overhead, no context switching.",
-		icon: "HR",
+			"AngelScript with a debugger and coroutines, Flux visual scripting, and native C++ modules that hot-reload in the editor.",
+		icon: "AS",
 	},
 	{
-		title: "Compile-Time Reflection",
+		title: "Procedural Worlds",
 		description:
-			"A metadata and reflection system built at compile time. Enables editor introspection, serialization, and tooling without runtime overhead.",
-		icon: "RT",
-	},
-	{
-		title: "Multi-Camera & Multi-Viewport",
-		description:
-			"Render to multiple cameras, viewports, and render targets simultaneously. Ideal for split-screen, editor views, and post-processing chains.",
-		icon: "MV",
-	},
-	{
-		title: "Procedural World System",
-		description:
-			"Generate vast, endless worlds using a region and chunk subdivision system. Built for open-world and procedural game architectures from day one.",
+			"Deformable marching-cubes terrain with grass and surface objects, spherical worlds with atmosphere, and a water simulation with lakes.",
 		icon: "PW",
+	},
+	{
+		title: "Animation and Characters",
+		description:
+			"Flux-based animation graph with a state machine, blend spaces and per-bone layers, IK, automatic retargeting, and cloth and hair physics.",
+		icon: "AN",
+	},
+	{
+		title: "Particles, UI and Networking",
+		description:
+			"A modular particle system with trails and ribbons, a UI system with MTSDF text and localization, and UDP networking with physics replication.",
+		icon: "UI",
 	},
 	{
 		title: "Zero-Install Deployment",
 		description:
-			"The entire engine ships as a single ~80 MB executable. No installer, no dependencies to wrangle — just run it.",
+			"The editor ships as a single executable of about 80 MB. No installer, no dependencies to wrangle — just run it. Games export without the editor.",
 		icon: "ZI",
 	},
 ];
@@ -67,7 +67,7 @@ const features = [
 				{features.map((f, i) => (
 					<article
 						class={`card card-hover anim-float-in ${i < 3 ? "anim-delay-1" : "anim-delay-2"}`}
-						style={`grid-column: span 12; padding: 18px 16px; position: relative; overflow: hidden;`}
+						style={`padding: 18px 16px; position: relative; overflow: hidden;`}
 					>
 						<div aria-hidden="true" style="position: absolute; inset: -1px; opacity: 0.18; background: radial-gradient(380px 140px at 14% 10%, rgba(var(--accent), 0.25), transparent 60%), radial-gradient(420px 160px at 86% 30%, rgba(var(--accent-2), 0.20), transparent 62%);"></div>
 						<div style="position: relative; display: flex; gap: 12px; align-items: flex-start;">
@@ -94,6 +94,7 @@ const features = [
 	</Container>
 
 	<style>
+		.grid > * { grid-column: span 12; }
 		@media (min-width: 900px) {
 			.grid > article:nth-child(1) { grid-column: 1 / span 7; }
 			.grid > article:nth-child(2) { grid-column: 8 / span 5; }

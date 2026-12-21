@@ -11,7 +11,7 @@ import Container from "../Container.astro";
 			</div>
 			<div class="divider" aria-hidden="true" style="margin-bottom: 18px;"></div>
 			<div class="grid" style="grid-template-columns: repeat(12, 1fr); gap: 14px;">
-				<div class="card" style="grid-column: span 12; padding: 18px 16px;">
+				<div class="card" style="padding: 18px 16px;">
 					<h3 class="font-montserrat font-semibold" style="font-size: 18px;">Join the Discord</h3>
 					<p class="font-jbmono" style="margin-top: 10px; color: rgba(var(--muted), 1); font-size: 13px; line-height: 1.7;">
 						Share progress, ask renderer questions, and trade workflow tips with people building real projects. Dev builds move fast; Discord is where the latest context lives.
@@ -23,7 +23,7 @@ import Container from "../Container.astro";
 						</a>
 					</div>
 				</div>
-				<div class="card" style="grid-column: span 12; padding: 18px 16px;">
+				<div class="card" style="padding: 18px 16px;">
 					<h3 class="font-montserrat font-semibold" style="font-size: 18px;">Contribute on GitHub</h3>
 					<p class="font-jbmono" style="margin-top: 10px; color: rgba(var(--muted), 1); font-size: 13px; line-height: 1.7;">
 						Core branches are <span class="kbd">master</span> (releases) and <span class="kbd">dev</span> (active development), with <span class="kbd">features/*</span> and <span class="kbd">release/*</span> for focused work.
@@ -52,6 +52,7 @@ import Container from "../Container.astro";
 	</Container>
 
 	<style>
+		.grid > * { grid-column: span 12; }
 		@media (min-width: 900px) {
 			.grid > div:first-child { grid-column: 1 / span 6; }
 			.grid > div:last-child { grid-column: 7 / span 6; }
